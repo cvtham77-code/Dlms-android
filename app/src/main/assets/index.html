@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1018;font:12px sans-serif;color:#edf4fc;padding:8px}
+.p{background:#151e2a;border:1px solid #2b3a4d;border-radius:10px;padding:10px;margin-bottom:8px}
+.c{background:#101823;border:1px solid #2b3a4d;border-radius:8px;padding:8px;margin-top:6px}
+h2{font-size:11px;color:#9aabc0;margin:0 0 6px}button,.fl{background:#26374b;border:1px solid #40556e;color:#fff;border-radius:7px;padding:6px 8px;font-weight:700;font-size:11px;display:inline-block}
+.g{background:#126d55}.b{background:#174e76}.r{background:#562a36}.a{background:#704c18}button:disabled{opacity:.4}
+.fl input{display:none}.rw{display:flex;justify-content:space-between;margin:4px 0;font-size:11px}.v{color:#3bd6a4;font-weight:700}
+input[type=range]{width:100%;accent-color:#3bd6a4}input[type=text]{width:100%;padding:6px;border-radius:6px;border:1px solid #40556e;background:#0b121b;color:#fff;font-size:11px;margin:4px 0}
+.ac{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tr{background:#0b121b;padding:5px;border-radius:5px;font-size:10px;color:#c9d7e7;margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{height:5px;background:#283648;border-radius:9px;overflow:hidden;margin-top:5px}.mt span{height:100%;display:block;width:0;background:#3bd6a4}
+</style></head><body>
+<div class="p"><div class="ac"><button id="en" class="g">▶ Aktifkan Engine</button><button id="st" class="r" disabled>■ Stop</button><button id="ts">♪ Tes</button><span id="sts" style="color:#ffc06a;font-size:11px">Engine mati</span></div></div>
+<div class="p"><h2>INPUT CHANNELS</h2>
+ <div class="c"><b>① INPUT 1 · AUDIO (CACHE & OFFLINE)</b>
+  <input id="ytUrl" type="text" placeholder="Tempel link YouTube di sini...">
+  <div class="ac"><button id="ldYt" class="b">⬇ Muat Link (Cache)</button><label class="fl">＋ Pilih File HP<input id="mf" type="file" accept="audio/*"></label><button id="cc" class="r">🗑 Hapus Cache</button></div>
+  <div class="tr" id="fn">Belum ada lagu di Cache</div>
+  <div class="ac"><button id="pl" class="g">▶ Putar (Cache)</button><button id="pa">Ⅱ Pause</button><button id="sv" class="a" disabled>💾 Simpan ke HP</button><label><input id="mon" type="checkbox" checked> ON</label></div>
+  <div class="rw"><span>Gain</span><span class="v" id="mgv">0.0 dB</span></div><input id="mg" type="range" min="0" max="1.5" step=".01" value="1">
+  <div class="rw"><span>→ Out 1</span><span class="v" id="m1v">85%</span></div><input id="m1" type="range" min="0" max="1" step=".01" value=".85">
+  <div class="rw"><span>→ Out 2</span><span class="v" id="m2v">85%</span></div><input id="m2" type="range" min="0" max="1" step=".01" value=".85">
+ </div>
+ <div class="c"><b>② INPUT 2 · MICROPHONE</b>
+  <div class="ac" style="margin-top:5px"><button id="ms" class="b">🎙 Aktifkan Mic</button><button id="mp" disabled>Off</button><label><input id="con" type="checkbox" checked> ON</label></div>
+  <div class="tr" id="mst">Mic mati</div>
+  <div class="rw"><span>Mic Gain</span><span class="v" id="cgv">0.0 dB</span></div><input id="cg" type="range" min="0" max="1.5" step=".01" value="1">
+  <div class="rw"><span>→ Out 1</span><span class="v" id="c1v">50%</span></div><input id="c1" type="range" min="0" max="1" step=".01" value=".5">
+  <div class="rw"><span>→ Out 2</span><span class="v" id="c2v">50%</span></div><input id="c2" type="range" min="0" max="1" step=".01" value=".5">
+ </div>
+</div>
+<div class="p"><h2>OUTPUT 1 (SUB/LOW) & OUTPUT 2 (MID/HIGH)</h2>
+ <div class="c"><b>OUTPUT 1 (SUB)</b> <label><input id="o1on" type="checkbox" checked> ON</label>
+  <div class="rw"><span>Master</span><span class="v" id="o1v">85%</span></div><input id="o1" type="range" min="0" max="1" step=".01" value=".85">
+  <div class="rw"><span>HPF</span><span class="v" id="h1v">30 Hz</span></div><input id="h1" type="range" min="20" max="500" value="30">
+  <div class="rw"><span>LPF</span><span class="v" id="l1v">120 Hz</span></div><input id="l1" type="range" min="60" max="20000" step="10" value="120">
+  <div class="rw"><span>EQ Low / Mid / High</span><span class="v" id="eq1v">0 / 0 / 0 dB</span></div>
+  <input id="el1" type="range" min="-12" max="12" value="0"><input id="em1" type="range" min="-12" max="12" value="0"><input id="eh1" type="range" min="-12" max="12" value="0">
+  <div class="rw"><span>Delay</span><span class="v" id="d1v">0 ms</span></div><input id="d1" type="range" min="0" max="50" value="0">
+  <div class="rw"><span>Limiter</span><span class="v" id="lm1v">-3 dB</span></div><input id="lm1" type="range" min="-30" max="0" value="-3">
+  <div class="rw"><span>Echo / Reverb Send</span><span class="v" id="fx1v">0% / 0%</span></div>
+  <input id="e1" type="range" min="0" max="1" step=".01" value="0"><input id="r1" type="range" min="0" max="1" step=".01" value="0">
+  <div class="mt"><span id="mt1"></span></div>
+ </div>
+ <div class="c"><b>OUTPUT 2 (MID/HIGH)</b> <label><input id="o2on" type="checkbox" checked> ON</label>
+  <div class="rw"><span>Master</span><span class="v" id="o2v">85%</span></div><input id="o2" type="range" min="0" max="1" step=".01" value=".85">
+  <div class="rw"><span>HPF</span><span class="v" id="h2v">120 Hz</span></div><input id="h2" type="range" min="20" max="1000" step="5" value="120">
+  <div class="rw"><span>LPF</span><span class="v" id="l2v">18000 Hz</span></div><input id="l2" type="range" min="500" max="20000" step="50" value="18000">
+  <div class="rw"><span>EQ Low / Mid / High</span><span class="v" id="eq2v">0 / 0 / 0 dB</span></div>
+  <input id="el2" type="range" min="-12" max="12" value="0"><input id="em2" type="range" min="-12" max="12" value="0"><input id="eh2" type="range" min="-12" max="12" value="0">
+  <div class="rw"><span>Delay</span><span class="v" id="d2v">0 ms</span></div><input id="d2" type="range" min="0" max="50" value="0">
+  <div class="rw"><span>Limiter</span><span class="v" id="lm2v">-3 dB</span></div><input id="lm2" type="range" min="-30" max="0" value="-3">
+  <div class="rw"><span>Echo / Reverb Send</span><span class="v" id="fx2v">0% / 0%</span></div>
+  <input id="e2" type="range" min="0" max="1" step=".01" value="0"><input id="r2" type="range" min="0" max="1" step=".01" value="0">
+  <div class="mt"><span id="mt2"></span></div>
+ </div>
+</div>
+<div class="p"><h2>MASTER EFFECTS</h2>
+ <div class="c"><b>AUX 1 · ECHO</b> <label><input id="eon" type="checkbox"> ON</label>
+  <div class="rw"><span>Return / Time / Feedback</span><span class="v" id="evv">0% / 280ms / 25%</span></div>
+  <input id="er" type="range" min="0" max="1" step=".01" value="0"><input id="dt" type="range" min=".05" max=".8" step=".01" value=".28"><input id="fb" type="range" min="0" max=".7" step=".01" value=".25">
+ </div>
+ <div class="c"><b>AUX 2 · REVERB</b> <label><input id="ron" type="checkbox"> ON</label>
+  <div class="rw"><span>Return / Room</span><span class="v" id="rvv">0% / 50%</span></div>
+  <input id="rr" type="range" min="0" max="1" step=".01" value="0"><input id="rm" type="range" min=".1" max="1" step=".01" value=".5">
+ </div>
+</div>
+<script>
+const $=i=>document.getElementById(i),pct=v=>Math.round(v*100)+'%';
+let ctx,mStr,mNode,mgN,cgN,mBuf,mSrc,mOff=0,mAt=0,blob,fName='',fromYt=false,outs=[],dsps=[],dels=[],revs=[],ans=[];
+function init(){
+ if(ctx)return 1;const A=window.AudioContext||window.webkitAudioContext;if(!A)return 0;
+ ctx=new A({sampleRate:44100});const mg=ctx.createGain();mg.gain.value=.95;
+ for(let i=1;i<=2;i++){
+  const bus=ctx.createGain(),es=ctx.createGain(),rs=ctx.createGain(),dl=ctx.createDelay(1),fb=ctx.createGain(),er=ctx.createGain();
+  const r1=ctx.createDelay(1),r2=ctx.createDelay(1),rf=ctx.createGain(),rr=ctx.createGain();
+  const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=+$('h'+i).value;
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=+$('l'+i).value;
+  const el=ctx.createBiquadFilter();el.type='lowshelf';el.frequency.value=80;
+  const em=ctx.createBiquadFilter();em.type='peaking';em.frequency.value=1000;
+  const eh=ctx.createBiquadFilter();eh.type='highshelf';eh.frequency.value=8000;
+  const sd=ctx.createDelay(.2),lm=ctx.createDynamicsCompressor();lm.ratio.value=20;lm.threshold.value=+$('lm'+i).value;
+  const og=ctx.createGain();og.gain.value=+$('o'+i).value;
+  bus.connect(hp);hp.connect(lp);lp.connect(el);el.connect(em);em.connect(eh);eh.connect(sd);sd.connect(lm);lm.connect(og);
+  dl.delayTime.value=.28;fb.gain.value=.25;er.gain.value=0;dl.connect(fb);fb.connect(dl);dl.connect(er);er.connect(bus);es.connect(dl);
+  r1.delayTime.value=.043;r2.delayTime.value=.067;rf.gain.value=.45;rr.gain.value=0;rs.connect(r1);r1.connect(r2);r2.connect(rf);rf.connect(r1);r2.connect(rr);rr.connect(bus);
+  const an=ctx.createAnalyser();an.fftSize=256;og.connect(an);an.connect(mg);ans.push(an);
+  outs.push({bus,es,rs,og});dsps.push({hp,lp,el,em,eh,sd,lm});dels.push({dl,fb,er});revs.push({rf,rr});
+ }
+ mg.connect(ctx.destination);
+ const rt={m:[],c:[]};['m','c'].forEach(k=>{for(let i=0;i<2;i++){const d=ctx.createGain(),e=ctx.createGain(),r=ctx.createGain();d.connect(outs[i].bus);e.connect(outs[i].es);r.connect(outs[i].rs);rt[k].push({d,e,r})}});
+ window._rt=rt;mgN=ctx.createGain();cgN=ctx.createGain();
+ for(let i=0;i<2;i++){mgN.connect(rt.m[i].d);mgN.connect(rt.m[i].e);mgN.connect(rt.m[i].r);cgN.connect(rt.c[i].d);cgN.connect(rt.c[i].e);cgN.connect(rt.c[i].r)}
+ upd();$('en').disabled=1;$('st').disabled=0;loop();return 1;
+}
+function upd(){
+ if(!ctx)return;const R=window._rt;
+ mgN.gain.value=$('mon').checked?+$('mg').value:0;cgN.gain.value=$('con').checked?+$('cg').value:0;
+ for(let i=0;i<2;i++){
+  const idx=i+1,act=$('o'+idx+'on').checked?1:0,ml=+$('m'+idx).value*act,cl=+$('c'+idx).value*act;
+  R.m[i].d.gain.value=ml;R.m[i].e.gain.value=ml*(+$('e'+idx).value);R.m[i].r.gain.value=ml*(+$('r'+idx).value);
+  R.c[i].d.gain.value=cl;R.c[i].e.gain.value=cl*(+$('e'+idx).value);R.c[i].r.gain.value=cl*(+$('r'+idx).value);
+  outs[i].og.gain.value=+$('o'+idx).value;
+  dsps[i].hp.frequency.value=+$('h'+idx).value;dsps[i].lp.frequency.value=+$('l'+idx).value;
+  dsps[i].el.gain.value=+$('el'+idx).value;dsps[i].em.gain.value=+$('em'+idx).value;dsps[i].eh.gain.value=+$('eh'+idx).value;
+  dsps[i].sd.delayTime.value=+$('d'+idx).value/1000;dsps[i].lm.threshold.value=+$('lm'+idx).value;
+  dels[i].dl.delayTime.value=+$('dt').value;dels[i].fb.gain.value=+$('fb').value;dels[i].er.gain.value=$('eon').checked?+$('er').value:0;
+  revs[i].rf.gain.value=.2+(+$('rm').value*.5);revs[i].rr.gain.value=$('ron').checked?+$('rr').value:0;
+ }
+}
+document.querySelectorAll('input').forEach(el=>el.oninput=()=>{
+ $('mgv').textContent=(20*Math.log10(Math.max(.001,+$('mg').value))).toFixed(1)+' dB';
+ $('cgv').textContent=(20*Math.log10(Math.max(.001,+$('cg').value))).toFixed(1)+' dB';
+ $('m1v').textContent=pct($('m1').value);$('m2v').textContent=pct($('m2').value);
+ $('c1v').textContent=pct($('c1').value);$('c2v').textContent=pct($('c2').value);
+ $('o1v').textContent=pct($('o1').value);$('o2v').textContent=pct($('o2').value);
+ $('h1v').textContent=$('h1').value+' Hz';$('l1v').textContent=$('l1').value+' Hz';
+ $('h2v').textContent=$('h2').value+' Hz';$('l2v').textContent=$('l2').value+' Hz';
+ $('eq1v').textContent=$('el1').value+' / '+$('em1').value+' / '+$('eh1').value+' dB';
+ $('eq2v').textContent=$('el2').value+' / '+$('em2').value+' / '+$('eh2').value+' dB';
+ $('d1v').textContent=$('d1').value+' ms';$('d2v').textContent=$('d2').value+' ms';
+ $('lm1v').textContent=$('lm1').value+' dB';$('lm2v').textContent=$('lm2').value+' dB';
+ $('fx1v').textContent=pct($('e1').value)+' / '+pct($('r1').value);
+ $('fx2v').textContent=pct($('e2').value)+' / '+pct($('r2').value);
+ $('evv').textContent=pct($('er').value)+' / '+Math.round($('dt').value*1000)+'ms / '+pct($('fb').value);
+ $('rvv').textContent=pct($('rr').value)+' / '+pct($('rm').value);
+ upd();
+});
+$('en').onclick=async()=>{if(init()){await ctx.resume();$('sts').textContent='Engine aktif'}};
+$('st').onclick=async()=>{if(ctx){await ctx.suspend();$('en').disabled=0;$('st').disabled=1;$('sts').textContent='Engine mati'}};
+$('ts').onclick=async()=>{if(init()){await ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=440;g.gain.value=.15;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6)}};
+$('ldYt').onclick=()=>{const u=$('ytUrl').value.trim();if(!u)return;$('fn').textContent='Mengambil ke Cache...';$('ldYt').disabled=1;if(window.AndroidDLMS)window.AndroidDLMS.fetchYouTubeToCache(u)};
+window.onCacheAudioReady=async b64=>{
+ $('ldYt').disabled=0;if(!init())return;
+ const bin=atob(b64),ab=new ArrayBuffer(bin.length),u8=new Uint8Array(ab);
+ for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ mBuf=await ctx.decodeAudioData(ab);mOff=0;fromYt=true;$('sv').disabled=0;
+ $('fn').textContent='[Cache YouTube] Siap diputar!';$('sts').textContent='Lagu masuk Cache';
+};
+window.onCacheAudioError=err=>{$('ldYt').disabled=0;$('fn').textContent='Gagal muat link ('+err+'). Gunakan Pilih File HP.'};
+$('mf').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(mSrc){try{mSrc.stop()}catch(x){}mSrc=null}mOff=0;blob=f;fName=f.name;fromYt=false;$('fn').textContent='[File Lokal] '+f.name;if(init()){mBuf=await ctx.decodeAudioData((await f.arrayBuffer()).slice(0));$('sv').disabled=0;$('sts').textContent='Siap putar'}};
+$('pl').onclick=async()=>{if(init()){await ctx.resume();if(!mBuf){$('sts').textContent='Muat audio dulu';return}if(mSrc){try{mSrc.stop()}catch(x){}}const s=ctx.createBufferSource();s.buffer=mBuf;s.connect(mgN);mSrc=s;mAt=ctx.currentTime;s.start(0,mOff);$('sts').textContent='Memutar (0% tumpang tindih)'}};
+$('pa').onclick=()=>{if(ctx&&mSrc){mOff+=ctx.currentTime-mAt;try{mSrc.stop()}catch(x){}mSrc=null;$('sts').textContent='Dijeda'}};
+$('sv').onclick=()=>{if(fromYt&&window.AndroidDLMS){window.AndroidDLMS.saveCacheToDownload()}else if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fName||'DLMS.mp3';a.click();$('sts').textContent='Tersimpan'}};
+$('cc').onclick=()=>{if(mSrc){try{mSrc.stop()}catch(x){}mSrc=null}mBuf=null;blob=null;mOff=0;$('mf').value='';$('ytUrl').value='';$('sv').disabled=1;$('fn').textContent='Cache bersih';if(window.AndroidDLMS)window.AndroidDLMS.clearAppCache()};
+$('ms').onclick=async()=>{if(init()){await ctx.resume();try{mStr=await navigator.mediaDevices.getUserMedia({audio:1});mNode=ctx.createMediaStreamSource(mStr);mNode.connect(cgN);$('mst').textContent='Mic aktif';$('ms').disabled=1;$('mp').disabled=0}catch(e){$('mst').textContent='Gagal mic'}}};
+$('mp').onclick=()=>{if(mStr)mStr.getTracks().forEach(t=>t.stop());$('ms').disabled=0;$('mp').disabled=1;$('mst').textContent='Mic mati'};
+function loop(){const b=ans.map(a=>new Uint8Array(a.frequencyBinCount));const t=()=>{if(!ctx)return;for(let i=0;i<2;i++){ans[i].getByteTimeDomainData(b[i]);let s=0;for(const x of b[i]){const v=(x-128)/128;s+=v*v}$('mt'+(i+1)).style.width=Math.min(100,Math.sqrt(s/b[i].length)*320)+'%'}requestAnimationFrame(t)};t()}
+</script></body></html>
