@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DLMS Pro · YouTube & Mic</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#151e2a;--line:#2b3a4d;--txt:#edf4fc;--muted:#9aabc0;--green:#3bd6a4;--blue:#60baff;--amber:#ffc06a;--red:#ff7184}
+*{box-sizing:border-box}body{margin:0;background:#0b1018;font:12px system-ui,-apple-system,sans-serif;color:var(--txt)}
+.wrap{padding:8px 10px 24px;max-width:1120px;margin:auto}.panel{background:linear-gradient(145deg,#192433,#131b26);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px}
+h2{font-size:11px;letter-spacing:.08em;color:#cbd9e9;margin:0 0 8px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.inputcard,.outcard,.fxcard{background:#101823;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}.cardhead strong{font-size:12px}.tag{font-size:9px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 6px}
+button{background:#26374b;border:1px solid #40556e;color:var(--txt);border-radius:8px;padding:7px 9px;font-weight:650;font-size:11px;cursor:pointer}
+button.primary{background:#126d55;border-color:#269b79}button.blue{background:#174e76;border-color:#2877a8}button.danger{background:#562a36;border-color:#8f4658}button.redyt{background:#8f1d28;border-color:#d13443}button:disabled{opacity:.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0}.row label{color:#d4e0ee;font-size:11px}.val{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;font-size:11px;min-width:48px;text-align:right}
+input[type=range]{width:100%;accent-color:var(--green);margin:3px 0}input[type=checkbox]{accent-color:var(--green);width:14px;height:14px}
+.toggle{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:11px}.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.status{font-size:11px;color:var(--amber);margin-left:auto}
+.track{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#0b121b;border:1px solid #263548;border-radius:6px;padding:6px;font-size:10px;color:#c9d7e7;margin:5px 0}
+.routehead{font-size:9px;color:var(--muted);margin:8px 0 5px;letter-spacing:.05em}.route{display:grid;grid-template-columns:1fr 1fr;gap:6px}.routebox{background:#182434;border-radius:7px;padding:6px}.routebox .row{margin:0 0 2px}
+.dspbox{background:#0c131d;border:1px solid #253447;border-radius:8px;padding:7px;margin-top:7px}.dsptitle{font-size:9px;font-weight:700;color:var(--blue);margin-bottom:4px;letter-spacing:.05em}
+.masterfx{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fxcard h3{font-size:12px;margin:0}.green{color:var(--green)}.blue{color:var(--blue)}
+.meter{height:5px;border-radius:99px;background:#283648;overflow:hidden;margin-top:7px}.meter span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--green),var(--amber))}
+@media(max-width:720px){.grid2,.masterfx{grid-template-columns:1fr}.status{margin-left:0;width:100%}}
+</style></head>
+<body>
+<main class="wrap">
+<section class="panel">
+ <div class="actions"><button id="engine" class="primary">▶ Aktifkan Engine</button><button id="allStop" class="danger" disabled>■ Stop</button><button id="speakerTest" type="button">♪ Tes Nada</button><span class="status" id="engineStatus">Engine belum aktif</span></div>
+</section>
+<section class="panel">
+ <h2>INPUT CHANNELS</h2><div class="grid2">
+  <div class="inputcard">
+   <div class="cardhead"><strong>① INPUT 1 · YOUTUBE AUDIO</strong><span class="tag">BUILT-IN PLAYER</span></div>
+   <div class="actions"><button id="ytStart" class="redyt">▶ Hubungkan Suara YouTube</button><button id="ytStop" class="danger" disabled>■ Putus</button><label class="toggle"><input id="ytOn" type="checkbox" checked> ON</label></div>
+   <div class="track" id="ytStatus">Putar video di atas lalu tekan Hubungkan Suara YouTube</div>
+   <div class="row"><label>YouTube Input Gain</label><span class="val" id="ytGainVal">0.0 dB</span></div><input id="ytGain" type="range" min="0" max="1.5" step=".01" value="1">
+   <div class="routehead">ROUTING YOUTUBE</div><div class="route">
+    <div class="routebox"><div class="row"><label>→ Output 1</label><span class="val" id="m1v">85%</span></div><input id="m1" type="range" min="0" max="1" step=".01" value=".85"></div>
+    <div class="routebox"><div class="row"><label>→ Output 2</label><span class="val" id="m2v">85%</span></div><input id="m2" type="range" min="0" max="1" step=".01" value=".85"></div>
+   </div>
+  </div>
+  <div class="inputcard">
+   <div class="cardhead"><strong>② INPUT 2 · MICROPHONE</strong><span class="tag">MIC / USB</span></div>
+   <div class="actions"><button id="micStart" class="blue">🎙 Aktifkan Mic</button><button id="micStop" disabled>Off Mic</button><label class="toggle"><input id="micOn" type="checkbox" checked> ON</label></div>
+   <div class="track" id="micStatus">Mikrofon belum aktif</div>
+   <div class="row"><label>Mic Input Gain</label><span class="val" id="micGainVal">0.0 dB</span></div><input id="micGain" type="range" min="0" max="1.5" step=".01" value="1">
+   <div class="routehead">ROUTING MICROPHONE</div><div class="route">
+    <div class="routebox"><div class="row"><label>→ Output 1</label><span class="val" id="c1v">50%</span></div><input id="c1" type="range" min="0" max="1" step=".01" value=".5"></div>
+    <div class="routebox"><div class="row"><label>→ Output 2</label><span class="val" id="c2v">50%</span></div><input id="c2" type="range" min="0" max="1" step=".01" value=".5"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="panel">
+ <h2>OUTPUT CHANNELS & DSP</h2><div class="grid2">
+  <div class="outcard"><div class="cardhead"><strong>OUTPUT 1 (SUB / LOW)</strong><label class="toggle"><input id="out1On" type="checkbox" checked> ON</label></div>
+   <div class="row"><label>Master Output 1</label><span class="val" id="out1Val">85%</span></div><input id="out1" type="range" min="0" max="1" step=".01" value=".85">
+   <div class="dspbox"><div class="dsptitle">CROSSOVER (HPF / LPF)</div>
+    <div class="row"><label>HPF (Subsonic)</label><span class="val" id="hpf1Val">30 Hz</span></div><input id="hpf1" type="range" min="20" max="500" step="1" value="30">
+    <div class="row"><label>LPF (Low Pass)</label><span class="val" id="lpf1Val">120 Hz</span></div><input id="lpf1" type="range" min="60" max="20000" step="10" value="120">
+   </div>
+   <div class="dspbox"><div class="dsptitle">3-BAND EQUALIZER</div>
+    <div class="row"><label>Low (80 Hz)</label><span class="val" id="eqL1Val">0 dB</span></div><input id="eqL1" type="range" min="-12" max="12" step=".5" value="0">
+    <div class="row"><label>Mid (1 kHz)</label><span class="val" id="eqM1Val">0 dB</span></div><input id="eqM1" type="range" min="-12" max="12" step=".5" value="0">
+    <div class="row"><label>High (8 kHz)</label><span class="val" id="eqH1Val">0 dB</span></div><input id="eqH1" type="range" min="-12" max="12" step=".5" value="0">
+   </div>
+   <div class="dspbox"><div class="dsptitle">DELAY & LIMITER</div>
+    <div class="row"><label>Speaker Delay</label><span class="val" id="del1Val">0.0 ms</span></div><input id="del1" type="range" min="0" max="50" step=".5" value="0">
+    <div class="row"><label>Limiter Threshold</label><span class="val" id="lim1Val">-3 dB</span></div><input id="lim1" type="range" min="-30" max="0" step="1" value="-3">
+   </div>
+   <div class="row"><label>AUX 1 · Echo Send</label><span class="val" id="e1Val">0%</span></div><input id="e1" type="range" min="0" max="1" step=".01" value="0">
+   <div class="row"><label>AUX 2 · Reverb Send</label><span class="val" id="r1Val">0%</span></div><input id="r1" type="range" min="0" max="1" step=".01" value="0">
+   <div class="meter"><span id="meter1"></span></div>
+  </div>
+  <div class="outcard"><div class="cardhead"><strong>OUTPUT 2 (MID / HIGH)</strong><label class="toggle"><input id="out2On" type="checkbox" checked> ON</label></div>
+   <div class="row"><label>Master Output 2</label><span class="val" id="out2Val">85%</span></div><input id="out2" type="range" min="0" max="1" step=".01" value=".85">
+   <div class="dspbox"><div class="dsptitle">CROSSOVER (HPF / LPF)</div>
+    <div class="row"><label>HPF (High Pass)</label><span class="val" id="hpf2Val">120 Hz</span></div><input id="hpf2" type="range" min="20" max="1000" step="5" value="120">
+    <div class="row"><label>LPF (Low Pass)</label><span class="val" id="lpf2Val">18000 Hz</span></div><input id="lpf2" type="range" min="500" max="20000" step="50" value="18000">
+   </div>
+   <div class="dspbox"><div class="dsptitle">3-BAND EQUALIZER</div>
+    <div class="row"><label>Low (80 Hz)</label><span class="val" id="eqL2Val">0 dB</span></div><input id="eqL2" type="range" min="-12" max="12" step=".5" value="0">
+    <div class="row"><label>Mid (1 kHz)</label><span class="val" id="eqM2Val">0 dB</span></div><input id="eqM2" type="range" min="-12" max="12" step=".5" value="0">
+    <div class="row"><label>High (8 kHz)</label><span class="val" id="eqH2Val">0 dB</span></div><input id="eqH2" type="range" min="-12" max="12" step=".5" value="0">
+   </div>
+   <div class="dspbox"><div class="dsptitle">DELAY & LIMITER</div>
+    <div class="row"><label>Speaker Delay</label><span class="val" id="del2Val">0.0 ms</span></div><input id="del2" type="range" min="0" max="50" step=".5" value="0">
+    <div class="row"><label>Limiter Threshold</label><span class="val" id="lim2Val">-3 dB</span></div><input id="lim2" type="range" min="-30" max="0" step="1" value="-3">
+   </div>
+   <div class="row"><label>AUX 1 · Echo Send</label><span class="val" id="e2Val">0%</span></div><input id="e2" type="range" min="0" max="1" step=".01" value="0">
